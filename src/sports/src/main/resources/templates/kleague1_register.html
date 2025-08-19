@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>K리그 1</title>
+<link rel="stylesheet" href="/css/bootstrap.css">
+<style>
+    body {
+        padding: 20px;
+        font-family: Arial, sans-serif;
+    }
+    h1 {
+        margin-bottom: 30px;
+    }
+    .form-table {
+        width: 100%;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+    .form-table td {
+        vertical-align: top;
+        padding: 8px;
+    }
+    textarea[name="content"] {
+        width: 100%;
+        height: 300px;
+        resize: vertical;
+        padding: 10px;
+        font-size: 1rem;
+        border-radius: 5px;
+        border: 1px solid #ced4da;
+        box-sizing: border-box;
+        font-family: inherit;
+    }
+    .upload-section {
+        margin-top: 20px;
+        border: 1px solid #ced4da;
+        padding: 15px;
+        border-radius: 6px;
+        background-color: #f8f9fa;
+    }
+    .upload-result {
+        margin-top: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        padding: 10px;
+        min-height: 50px;
+        max-height: 150px;
+        overflow-y: auto;
+    }
+    #submitBtn {
+        margin-top: 25px;
+    }
+</style>
+</head>
+<body>
+    <h1>글 작성</h1>
+    <hr>
+    <form id="registForm" action="/k1_register" method="post">
+        <table class="form-table">
+            <tr>
+                <td><label for="title">제목</label></td>
+                <td><input id="title" type="text" name="title" class="form-control" required></td>
+            </tr>
+            <tr>
+                <td><label for="content">내용</label></td>
+                <td><textarea id="content" name="content" placeholder="내용을 입력하세요" required></textarea></td>
+            </tr>
+            <tr>
+                <td><label for="writer">작성자</label></td>
+                <td><input id="writer" type="text" name="writer" class="form-control" required></td>
+            </tr>
+        </table>
+
+        <div class="upload-section">
+            <label for="uploadFile">첨부파일</label>
+            <input type="file" id="uploadFile" name="uploadFile" multiple class="form-control">
+            <div class="upload-result">
+                <ul id="uploadResult"></ul>
+            </div>
+            <button type="button" id="uploadBtn" class="btn btn-secondary mt-2">파일 업로드</button>
+        </div>
+
+        <button id="submitBtn" type="button" class="btn btn-primary">등록</button>
+    </form>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+    const maxSize = 5242880;  // 5MB
+    const checkRule = /\.(exe|sh|zip|alz)$/i;
+
+    function showUploadFile(files){
+        const uploadResult = $('#uploadResult');
+        uploadResult.empty();
+
+        files.forEach(file => {
+            const filePath = encodeURIComponent(file.uploadPath + "/" + file.uuid + "_" + file.fileName);
+            const li = `<li data-path="${file.uploadPath}" 
+                           data-uuid="${file.uuid}" 
+                           data-filename="${file.fileName}" 
+                           data-type="${file.image}">
+                           <a href="/upload/download?fileName=${filePath}">${file.fileName}</a>
+                       </li>`;
+            uploadResult.append(li);
+        });
+    }
+
+    function checkFile(name, size){
+        if(checkRule.test(name)){
+            alert("허용하지 않는 파일 형식입니다.");
+            return false;
+        }
+        if(size > maxSize){
+            alert("파일 크기가 5MB를 초과했습니다.");
+            return false;
+        }
+        return true;
+    }
+
+    // 파일 업로드 버튼 클릭 시
+    $('#uploadBtn').click(function(e){
+        e.preventDefault();
+        let formData = new FormData();
+        let files = $('#uploadFile')[0].files;
+        
+        if(files.length === 0) {
+            alert("파일을 선택해주세요.");
+            return;
+        }
+
+        for(let file of files){
+            if(!checkFile(file.name, file.size)) {
+                return;
+            }
+            formData.append("uploadFile", file);
+        }
+
+        $.ajax({
+            url: "/uploadAjaxPost",
+            method: "POST",
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function(result){
+                alert("파일 업로드 완료");
+                showUploadFile(result);
+                $('#uploadFile').val("");
+            },
+            error: function(){
+                alert("파일 업로드 실패");
+            }
+        });
+    });
+
+    // 글 등록 버튼 클릭 시
+    $("#submitBtn").on("click", function(e){
+        e.preventDefault();
+        let form = $("#registForm");
+        let str = "";
+
+        // 업로드된 파일 정보를 hidden 필드로 추가
+        $("#uploadResult li").each(function(i, obj){
+            str += "<input type='hidden' name='attachList[" + i + "].fileName'";
+            str +=     " value='" + $(obj).data("filename") + "'>";
+            str += "<input type='hidden' name='attachList[" + i + "].uuid'";
+            str +=     " value='" + $(obj).data("uuid") + "'>";
+            str += "<input type='hidden' name='attachList[" + i + "].uploadPath'";
+            str +=     " value='" + $(obj).data("path") + "'>";
+            str += "<input type='hidden' name='attachList[" + i + "].image'";
+            str +=     " value='" + $(obj).data("type") + "'>";
+        });
+
+        form.append(str).submit();
+    });
+</script>
+</body>
+</html>

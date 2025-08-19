@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>축구 - 실시간 순위보기</title>
+
+<!-- 파비콘 링크 추가 -->
+<link rel="icon" href="/LSK_favicon.ico" type="image/x-icon" />
+
+<style>
+    body {
+	    font-family: Arial, sans-serif;
+	    margin: 0;
+	    padding: 70px 0 0 0; /* h1 높이만큼 상단 여백 추가 */
+	    
+	    /* 두 개의 이미지를 배경으로 설정 */
+	    background-image: 
+	        url('/images/kchampion.jpg'),
+	        url('/images/echampion.jpg'); /* 두 번째 이미지 경로 */
+	    
+	    /* 각 이미지의 위치 설정 */
+	    background-position: 
+	        left top,    /* 첫 번째 이미지는 왼쪽 */
+	        right top;   /* 두 번째 이미지는 오른쪽 */
+	    
+	    /* 각 이미지의 크기 설정 */
+	    background-size: 
+	        50% 100%,    /* 첫 번째 이미지는 너비의 50%, 높이 100% */
+	        50% 100%;    /* 두 번째 이미지도 너비의 50%, 높이 100% */
+	    
+	    background-repeat: no-repeat; /* 이미지 반복 없음 */
+	    background-attachment: fixed;
+	    
+	    /* 콘텐츠 중앙 정렬을 위한 flex 설정 */
+	    display: flex;
+	    justify-content: center;
+	    align-items: center;
+	    min-height: 100vh;
+	}
+
+    h1 {
+	    position: fixed; /* 상단에 고정 */
+	    top: 0;
+	    left: 0;
+	    width: 100%;
+	    text-align: center;
+	    background-color: rgba(34, 139, 34, 0.7); /* ForestGreen에 투명도 70% 적용 */
+	    color: white;
+	    padding: 20px 0; /* 좌우 패딩 제거 */
+	    margin: 0; /* 마진 제거 */
+	    z-index: 1000; /* 다른 요소보다 위에 표시 */
+	    box-shadow: 0 2px 8px rgba(0,0,0,0.2); /* 그림자 효과 추가 */
+	}
+
+    /* 버튼 스타일 - 크기 확대 */
+	.btn {
+	    display: inline-block;
+	    width: 280px; /* 200px에서 280px로 확대 */
+	    height: 70px; /* 60px에서 70px로 확대 */
+	    margin: 10px 15px;
+	    font-size: 18px;
+	    font-weight: 600;
+	    color: white;
+	    background-color: rgba(30, 136, 229, 0.6);
+	    border: none;
+	    border-radius: 8px;
+	    cursor: pointer;
+	    transition: background-color 0.3s ease;
+	    line-height: 70px; /* 높이에 맞춰 조정 */
+	    text-decoration: none;
+	}
+	
+	/* 버튼 박스도 약간 넓혀줍니다 */
+	.button-box {
+	    width: 90%; /* 80%에서 90%로 확대 */
+	    max-width: 700px; /* 600px에서 700px로 확대 */
+	    margin: 0 auto 60px auto;
+	    padding: 30px;
+	    background-color: transparent;
+	    border-radius: 15px;
+	    text-align: center;
+	}
+
+    .btn:hover {
+        background-color: rgba(21, 101, 192, 0.8);
+    }
+
+    /* 국내축구 버튼 스타일 */
+    .btn.domestic {
+        background-color: rgba(67, 160, 71, 0.6);
+    }
+
+    .btn.domestic:hover {
+        background-color: rgba(46, 125, 50, 0.8);
+    }
+
+    /* 해외축구 버튼 스타일 */
+    .btn.international {
+        background-color: rgba(229, 57, 53, 0.6);
+    }
+
+    .btn.international:hover {
+        background-color: rgba(183, 28, 28, 0.8);
+    }
+    
+    /* 버튼 행 스타일 */
+    .button-row {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+    }
+    
+    /* 뒤로가기 버튼 */
+    .back-btn {
+        background-color: rgba(97, 97, 97, 0.6);
+        width: 120px;
+    }
+    
+    .back-btn:hover {
+        background-color: rgba(66, 66, 66, 0.8);
+    }
+</style>
+</head>
+<body>
+    <h1>어떤 리그 상황을 보고싶으세요? 클릭해주세요.</h1>
+
+    <div class="button-box">
+        <div class="button-row">
+            <a href="/football/footballliverank/domestic" class="btn domestic">국내/아시아 축구 리그 순위보기</a>
+            <a href="/football/footballliverank/international" class="btn international">해외축구 리그 순위보기</a>
+        </div>
+        <div class="button-row" style="margin-top: 30px;">
+            <a href="/football" class="btn back-btn">뒤로가기</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,159 @@
+@charset "UTF-8";
+
+		/* 배경 이미지 3분할 컨테이너 */
+        .background-container {
+		    position: fixed;
+		    top: 0;
+		    left: 0;
+		    width: 100%;
+		    height: 100%;
+		    display: flex;
+		    z-index: -1;
+		}
+		
+		.bg-image {
+		    flex: 1;
+		    background-size: cover;
+		    background-position: center;
+		    background-repeat: no-repeat;
+		    height: 100%;
+		}
+        /* 각 배경 이미지 경로 지정 */
+        .bg1 { background-image: url('/images/fenwaypark.jpg'); } /* 첫 번째 이미지 */
+        .bg2 { background-image: url('/images/jamsil.jpg'); }    /* 두 번째 이미지 */
+        .bg3 { background-image: url('/images/tokyodome.jpg'); } /* 세 번째 이미지 */
+
+        body {
+		    font-family: Arial, sans-serif;
+		    margin: 0;
+		    padding: 0;
+		    background: none;
+		    position: relative;
+		    min-height: 100vh;
+		    color: #333;
+		    display: flex;
+		    flex-direction: column;
+		    justify-content: center;
+		    align-items: center;
+		}
+
+        h1 {
+		    position: fixed;
+		    top: 0;
+		    left: 0;
+		    width: 100%;
+		    text-align: center;
+		    color: white;
+		    background-color: rgba(30, 70, 174, 0.95);
+		    padding: 15px 0;
+		    margin: 0;
+		    z-index: 1000;
+		    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+		}
+		
+		.main-content-wrapper {
+		    padding-top: 70px; /* h1의 높이 + 여유 공간 */
+		    display: flex;
+		    flex-direction: column;
+		    align-items: center;
+		    justify-content: center;
+		    width: 100%;
+		    box-sizing: border-box;
+		}
+		
+		table {
+		    width: 98%; /* ⭐ 테이블 너비 95% -> 98%로 확대 ⭐ */
+		    max-width: 1400px; /* ⭐ 최대 너비 1200px -> 1400px로 확대 ⭐ */
+		    margin: 0 auto 30px auto;
+		    border-collapse: collapse;
+		    background-color: rgba(255, 255, 255, 0.9);
+		    border-radius: 8px;
+		    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+		    overflow: hidden; /* 이전의 overflow-x: auto를 제거하여 display: table과 호환 */
+		    display: table; /* thead/tbody 정렬을 위해 다시 table로 */
+		}
+		
+        th, td {
+		    padding: 15px 10px;
+		    border-bottom: 1px solid #ddd;
+		    text-align: center; /* ⭐ 모든 셀 내용 가운데 정렬 유지 ⭐ */
+		    vertical-align: middle;
+		    font-size: 1rem;
+		    line-height: 1.5;
+		    /* ⭐ (주의) 특정 td에 width가 명시되어 있다면 해당 셀의 가운데 정렬에 영향을 줄 수 있습니다. ⭐ */
+		}
+		
+		/* 테이블 헤더가 한 줄로 표시되도록 설정 */
+		th {
+		    white-space: nowrap; /* 헤더 한 줄 유지 */
+		    background-color: rgba(30, 70, 174, 0.85);
+		    color: white;
+		    font-weight: 600;
+		}
+		
+		tr:last-child td {
+		    border-bottom: none;
+		}
+		
+		/* thead, tbody, tr, th, td의 display 속성을 table 요소에 맞춰 재설정 */
+		thead, tbody {
+		    width: 100%;
+		    display: table-row-group;
+		}
+		
+		tr {
+		    display: table-row;
+		}
+
+        /* homepage-link 텍스트도 완벽히 가운데 정렬 */
+		.hompage-link {
+		    color: #1a73e8; /* 링크 색상 */
+		    text-decoration: none; /* 밑줄 제거 */
+		    font-weight: bold;
+		
+		    /* ⭐⭐ 이 부분이 핵심입니다: Flexbox 적용 ⭐⭐ */
+		    display: flex;       /* 자식 요소들을 flex 아이템으로 만듭니다 (기본값 가로 정렬) */
+		    align-items: center; /* 자식 요소들을 세로축(수평방향) 중앙에 정렬합니다. */
+		    justify-content: center; /* 자식 요소들을 가로축(메인방향) 중앙에 정렬합니다. (hompage-link 전체가 td 안에서 중앙 정렬되어야 할 때) */
+		
+		    /* ⭐⭐ 중요: TD의 text-align: center; 와 함께 사용하면 좋습니다. ⭐⭐ */
+		    /* 현재 부모 td에 text-align: center; 가 적용되어 있으니,
+		       hompage-link가 flex 컨테이너가 되어 이미지와 텍스트 묶음이 td 안에서 중앙 정렬됩니다. */
+		}
+		
+		/* 이미지 스타일 (크기 및 텍스트와의 간격 조정) */
+		.hompage-logo {
+		    width: 30px; /* 로고 이미지의 너비 (원하는 크기로 조절) */
+		    height: auto; /* 이미지의 원본 비율 유지 */
+		    margin-right: 8px; /* 이미지와 텍스트 사이의 간격 */
+		    /* vertical-align: middle; flexbox를 사용하면 보통 필요 없음 */
+		}
+		
+		.hompage-link:hover {
+		    text-decoration: underline; /* 호버 시 밑줄 추가 */
+		}
+		
+		/* 참고 (notes) 셀 스타일 - 가운데 정렬 */
+		.notes-cell {
+		    white-space: normal;
+		    text-align: center; /* ⭐ 참고 내용은 왼쪽 정렬에서 가운데 정렬로 변경 ⭐ */
+		    max-width: 300px; /* 최대 너비 유지 또는 조정 */
+		}
+		
+		.back-link {
+		    display: block;
+		    width: 200px;
+		    text-align: center;
+		    padding: 10px 15px;
+		    background-color: rgba(97, 97, 97, 0.6);
+		    color: white;
+		    border-radius: 5px;
+		    text-decoration: none;
+		    font-weight: bold;
+		    margin-left: auto;
+		    margin-right: auto;
+		    margin-top: 30px;
+		}
+		.back-link:hover {
+		    background-color: rgba(66, 66, 66, 0.8);
+		}

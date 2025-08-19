@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>야구 - 라이브 방송 정보</title>
+    <link rel="icon" href="/LSK_favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="/css/baseballlive_details_style.css" />
+</head>
+<body>
+    <!-- 배경 이미지 컨테이너 -->
+    <div class="background-container">
+        <div class="left-bg"></div>
+        <div class="right-bg"></div>
+    </div>
+
+    <h1>라이브 방송 정보</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>라이브 채널 이름</th>
+                <th>라이브 정보</th>
+                <th>참고</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="channel : ${channels}">
+                <td>
+                    <a th:href="${channel.referenceUrl}" target="_blank" class="channel-link" th:text="${channel.channelName}"></a>
+                </td>
+                <td th:text="${channel.info}"></td>
+                <td th:text="${channel.notes}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="/baseball" class="back-link">← 야구 메인으로 돌아가기</a>
+</body>
+</html>

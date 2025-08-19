@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>LiveSports Korea</title>
+
+<!-- 파비콘 링크 추가 -->
+<link rel="icon" href="/LSK_favicon.ico" type="image/x-icon" />
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+    }
+
+    /* 배경 이미지 컨테이너 */
+    .background-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1; /* 콘텐츠 뒤에 배치 */
+    }
+
+    /* 왼쪽 축구 이미지 */
+    .left-bg {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 50%;
+        height: 100%;
+        background-image: url('images/skynews-bruno-fernandes-manchester-united_6565853.jpg');
+        background-size: cover;
+        background-position: center;
+    }
+
+    /* 오른쪽 야구 이미지 */
+    .right-bg {
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 50%;
+        height: 100%;
+        background-image: url('images/4634.jpg');
+        background-size: cover;
+        background-position: center;
+    }
+
+    h1 {
+        text-align: center;
+        background-color: ForestGreen;
+        color: white;
+        padding: 15px;
+        position: relative; /* 배경 이미지 위에 표시되도록 */
+    }
+    
+    /* 버튼 컨테이너 스타일 - 투명한 박스 */
+    .button-container {
+        text-align: center;
+        margin: 30px auto;
+        width: 80%;
+        max-width: 600px;
+        background-color: transparent;
+        border-radius: 15px;
+        padding: 30px;
+        position: relative; /* 배경 이미지 위에 표시되도록 */
+    }
+    
+    /* 버튼 스타일 - 동그라미 모양 */
+    .sport-button {
+        display: inline-block;
+        width: 150px;
+        height: 150px;
+        margin: 0 20px;
+        font-size: 22px;
+        font-weight: bold;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+        border: none;
+        border-radius: 50%;
+        transition: background-color 0.3s, transform 0.2s;
+        line-height: 150px;
+    }
+    
+    /* 축구 버튼 스타일 */
+    .football-button {
+        background-color: rgba(30, 136, 229, 0.8);
+        color: white;
+    }
+    
+    .football-button:hover {
+        background-color: rgba(21, 101, 192, 0.9);
+        transform: scale(1.05);
+    }
+    
+    /* 야구 버튼 스타일 */
+    .baseball-button {
+        background-color: rgba(229, 57, 53, 0.8);
+        color: white;
+    }
+    
+    .baseball-button:hover {
+        background-color: rgba(198, 40, 40, 0.9);
+        transform: scale(1.05);
+    }
+</style>
+</head>
+<body>
+    <!-- 배경 이미지 컨테이너 -->
+    <div class="background-container">
+        <div class="left-bg"></div>
+        <div class="right-bg"></div>
+    </div>
+
+    <h1>라이브스포츠 코리아에 오신것을 환영합니다.</h1>
+    
+    <!-- 종목 선택 버튼 - 투명한 박스 안에 동그라미 버튼 -->
+    <div class="button-container">
+        <button class="sport-button football-button" onclick="location.href='/football'">축구</button>
+        <button class="sport-button baseball-button" onclick="location.href='/baseball'">야구</button>
+    </div>
+</body>
+</html>

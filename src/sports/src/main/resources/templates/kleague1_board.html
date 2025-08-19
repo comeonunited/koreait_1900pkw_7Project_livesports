@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>K리그1 게시판</title>
+<link rel="icon" href="/LSK_favicon.ico" type="image/x-icon" />
+<link rel="stylesheet" href="/css/bootstrap.css">
+<style>
+	@media (max-width: 918px){
+		.hide {
+			display: none;
+		}
+	}
+	body {
+		position: relative;
+		padding: 20px;
+	}
+	/* 제목 및 상단 스타일 */
+	h1 {
+		text-align: center;
+		margin-bottom: 30px;
+	}
+	/* 상단 우측 버튼 */
+	.top-right-btn {
+		position: absolute;
+		top: 20px;
+		right: 20px;
+	}
+	/* 상단 좌측 버튼 - 추가 */
+	.top-left-btn {
+		position: absolute;
+		top: 20px;
+		left: 20px;
+	}
+	.btn-center {
+		display: block;
+		width: 150px;
+		margin: 0 auto 30px auto;
+	}
+</style>
+</head>
+<body>
+
+	<!-- 좌측 상단 게시판 선택 버튼 - 추가 -->
+	<a href="/football/footballboard/domestic" class="btn btn-secondary top-left-btn">게시판 선택</a>
+	
+	<h1>K리그1</h1>
+	
+	<!-- 우측 상단 K리그2 버튼 -->
+	<a href="/football/footballboard/domestic/k2_list" class="btn btn-primary top-right-btn">K리그2</a>
+	
+	<!-- 글쓰기 버튼 (중앙 정렬) -->
+	<input type="button" id="write" value="글쓰기" class="btn btn-success btn-center" />
+	<script th:inline="javascript">
+	    var btnWrite = document.getElementById("write");
+	    btnWrite.addEventListener("click", function(){
+	        // 글쓰기 페이지 이동
+	        location.href = "k1_register";
+	    });
+	</script>
+
+	<hr>
+
+	<div class="col-lg-8" style="margin: 0 auto;">
+		<table class="table table-dark table-striped">
+			<thead>
+				<tr>
+					<td class="hide">번호</td>
+					<td>제목</td>
+					<td>작성자</td>
+					<td>작성일</td>
+					<td class="hide">수정일</td>
+				</tr>
+			</thead>
+			<tbody>
+				<!-- 게시글 리스트 반복 -->
+				<th:block th:each="board : ${list}">
+					<tr th:object="${board}">
+						<td th:text="*{bno}" class="hide"></td>
+						<td><a th:text="*{title}" 
+							   th:href="@{/football/footballboard/domestic/k1_read(bno=*{bno})}"></a></td>
+						<td th:text="*{writer}"></td>
+						<td th:text="*{regdate}"></td>
+						<td th:text="*{updatedate}" class="hide"></td>
+					</tr>
+				</th:block>
+			</tbody>
+		</table>
+
+		<!-- 검색 폼 -->
+		<form method="get" action="/list" class="text-center mt-4">
+			<select name="type" class="form-select d-inline-block w-auto me-2">
+				<option value="T">제목</option>
+				<option value="C">내용</option>
+				<option value="W">작성자</option>
+			</select>
+			<input type="text" name="keyword" class="form-control d-inline-block w-auto me-2" placeholder="검색어 입력">
+			<input class="btn btn-secondary btn-sm" type="submit" value="검색">
+		</form>
+	</div>
+
+	<script th:inline="javascript">
+		var btnWrite = document.getElementById("write");
+		btnWrite.addEventListener("click", function(){
+			location.href = "k1_register";
+		});
+		
+		var msg = [[${msg}]];
+		if(msg){
+			alert(msg);
+		}
+	</script>
+</body>
+</html>

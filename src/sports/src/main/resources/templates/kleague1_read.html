@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title th:text="${board.title}">게시글 상세</title>
+<link rel="icon" href="/LSK_favicon.ico" type="image/x-icon" />
+<link rel="stylesheet" href="/css/bootstrap.css">
+<style>
+    body {
+        padding: 20px;
+        font-family: 'Noto Sans KR', sans-serif;
+        background-color: #f0f7f0; /* 잔디색 배경 */
+    }
+    .post-container {
+        max-width: 900px;
+        margin: 0 auto;
+        background-color: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #228B22; /* 초록색 제목 */
+    }
+    .table th, .table td { /* TH/TD를 일관성 있게 사용 */
+        padding: 12px;
+        border-top: 1px solid #dee2e6;
+    }
+    .table th {
+        width: 100px;
+        font-weight: bold;
+        background-color: #e9f5e9;
+        text-align: left; /* 제목, 작성자 등 왼쪽 정렬 */
+    }
+    .post-content-area {
+        padding: 15px;
+        background-color: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 5px;
+        min-height: 150px; /* 최소 높이 설정 */
+        white-space: pre-wrap; /* 줄 바꿈 유지 */
+        word-break: break-all; /* 긴 단어 강제 줄 바꿈 */
+        margin-bottom: 20px;
+    }
+    .btn-container {
+        margin: 20px 0;
+        text-align: right; /* 버튼 오른쪽 정렬 */
+    }
+    .btn-container form {
+        display: inline-block; /* 버튼 그룹화 */
+    }
+    .btn-container .btn {
+        margin-left: 10px; /* 버튼 간격 */
+    }
+    .uploadResult {
+        margin: 20px 0;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+    }
+    .uploadResult ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    .uploadResult li {
+        padding: 5px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 0.95rem;
+    }
+    .uploadResult li:last-child {
+        border-bottom: none;
+    }
+
+    /* 댓글 섹션 */
+    h4 {
+        margin-top: 40px;
+        margin-bottom: 20px;
+        color: #228B22;
+        border-bottom: 2px solid #228B22;
+        padding-bottom: 5px;
+    }
+    .replies {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    .replies li {
+        background-color: #fdfdfd;
+        border: 1px solid #e0e0e0;
+        border-radius: 5px;
+        padding: 15px;
+        margin-bottom: 10px;
+        position: relative; /* 수정/삭제 버튼 위치 기준 */
+    }
+    .replies p.reply-content {
+        margin-bottom: 5px;
+        font-size: 1rem;
+    }
+    .replies strong {
+        font-size: 0.85rem;
+        color: #888;
+        display: block; /* 줄 바꿈 */
+        margin-bottom: 10px;
+    }
+    .replies .reply-actions {
+        text-align: right;
+    }
+    .replies .reply-actions a {
+        font-size: 0.8rem;
+        margin-left: 10px;
+        color: #555;
+    }
+    .replies .reply-actions a:hover {
+        color: #228B22;
+        text-decoration: underline;
+    }
+    .register-form {
+        background-color: #f9f9f9;
+        padding: 15px;
+        border-radius: 5px;
+        margin-top: 15px;
+        margin-bottom: 20px;
+    }
+    .register-form input[type="text"] {
+        padding: 5px;
+        border-radius: 3px;
+        border: 1px solid #ccc;
+        margin-right: 10px;
+    }
+    .register-form textarea {
+        width: calc(100% - 20px); /* Adjust width */
+        padding: 8px;
+        border-radius: 3px;
+        border: 1px solid #ccc;
+        resize: vertical;
+        min-height: 60px;
+        margin-bottom: 10px;
+    }
+</style>
+</head>
+<body>
+    <div class="post-container">
+        <h1 class="text-center" th:text="${board.title}"></h1>
+        
+        <table class="table table-striped">
+            <tbody>
+                <tr><th>작성자</th><td th:text="${board.writer}"></td></tr>
+                <tr><th>등록일</th><td th:text="${#temporals.format(board.regdate, 'yyyy-MM-dd HH:mm')}"></td></tr>
+                <tr><th>수정일</th><td th:text="${#temporals.format(board.updatedate, 'yyyy-MM-dd HH:mm')}"></td></tr>
+            </tbody>
+        </table>
+        
+        <div class="post-content-area" th:text="${board.content}">
+            게시글 내용이 여기에 표시됩니다.
+        </div>
+        
+        <div class="uploadResult">
+            <h5>첨부파일</h5>
+            <ul></ul>
+            <!-- 새 첨부파일 업로드 버튼 및 숨겨진 input -->
+            <div class="file-upload-controls" style="text-align: right; margin-top: 10px;">
+                <input type="file" id="newAttachFile" name="newAttachFile" multiple style="display: none;">
+                <button type="button" id="addAttachBtn" class="btn btn-outline-secondary btn-sm">첨부파일 추가</button>
+            </div>
+        </div>
+        
+        <div class="btn-container">
+            <form th:action="@{/football/footballboard/domestic/k1_remove}" method="get" style="display: inline;">
+                <input type="hidden" name="bno" th:value="${board.bno}">
+                <button type="submit" class="btn btn-danger">삭제하기</button>
+            </form>
+            <input class="btn btn-warning" 
+                   type="button" value="수정하기"
+                   th:onclick="|location.href='@{/football/footballboard/domestic/k1_modify(bno=${board.bno})}'|">
+            <a th:href="@{/football/footballboard/domestic/k1_list}" class="btn btn-primary">목록으로</a>
+        </div>
+        
+        <hr>
+        <h4>댓글</h4>
+        
+        <div class="register-form" style="display:none;">
+            <textarea name="reply" placeholder="댓글 내용을 입력하세요"></textarea>
+            <input type="text" name="replier" placeholder="작성자">
+            <button type="button" class="btn btn-success finish">댓글등록</button>
+            <button type="button" class="btn btn-secondary cancel">취소</button>
+        </div>
+        <div style="text-align: right; margin-bottom: 10px;">
+            <a href="#" class="register-reply btn btn-outline-success">댓글쓰기</a>
+        </div>
+        
+        <div>
+            <ul class="replies">
+            </ul>
+        </div>
+    </div>
+</body>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="/js/reply.js"></script>
+
+<script th:inline="javascript">
+    const bno = [[${board.bno}]]; // 컨트롤러에서 board 객체를 넘겨주므로 ${board.bno}
+
+    // Attach File 관련 함수들
+    const attachmentListUl = $(".uploadResult ul"); // 첨부파일 목록을 표시할 ul
+
+    function checkFile(fileName, fileSize) {
+        const maxSize = 5242880; // 5MB
+        const checkRule = /\.(exe|sh|zip|alz)$/i; // 특정 확장자 금지
+
+        if (checkRule.test(fileName)) {
+            alert("해당 파일 형식은 업로드할 수 없습니다.");
+            return false;
+        }
+        if (fileSize > maxSize) {
+            alert("파일 크기가 5MB를 초과하면 안됩니다.");
+            return false;
+        }
+        return true;
+    }
+
+    function showLoadedAttachments(attachments) { // 기존 파일들을 표시하는 함수
+        let str = "";
+        if (attachments && attachments.length > 0) {
+            $(attachments).each(function(i, obj) {
+                const filePath = encodeURIComponent(obj.uploadPath + "/" + obj.uuid + "_" + obj.fileName);
+                str += `<li><a href="/upload/download?fileName=${filePath}">${obj.fileName}</a></li>`;
+            });
+        } else {
+            str = "<li>첨부파일이 없습니다.</li>";
+        }
+        attachmentListUl.html(str);
+    }
+
+    function refreshAttachments() { // 첨부파일 목록 새로고침
+        $.getJSON("/football/footballboard/domestic/k1_getAttachList", { bno: bno }, function(arr) {
+            showLoadedAttachments(arr);
+        });
+    }
+
+    // 초기 로딩 시 첨부파일 목록 불러오기
+    $(document).ready(function() {
+        refreshAttachments();
+    });
+
+    // '첨부파일 추가' 버튼 클릭 시
+    $("#addAttachBtn").on("click", function() {
+        $("#newAttachFile").click(); // 숨겨진 input[type=file]을 클릭
+    });
+
+    // 숨겨진 input[type=file] 파일 선택 시 (파일 변경 이벤트)
+    $("#newAttachFile").on("change", function(e) {
+        const files = e.target.files;
+        if (files.length === 0) {
+            return;
+        }
+
+        const formData = new FormData();
+        for (let i = 0; i < files.length; i++) {
+            if (!checkFile(files[i].name, files[i].size)) {
+                $("#newAttachFile").val(""); // 선택 취소
+                return;
+            }
+            formData.append("uploadFile", files[i]);
+        }
+
+        // 새로운 API 엔드포인트로 파일 업로드 요청 (bno 포함)
+        $.ajax({
+            url: `/attachments/add/${bno}`, // 새 API 엔드포인트 (백엔드에서 구현 필요)
+            type: "POST",
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function(result) {
+                if (result === "SUCCESS") {
+                    alert("첨부파일이 성공적으로 추가되었습니다.");
+                    refreshAttachments(); // 업로드 후 목록 새로고침
+                    $("#newAttachFile").val(""); // input 초기화
+                } else {
+                    alert("첨부파일 추가에 실패했습니다.");
+                }
+            },
+            error: function(xhr, status, error) {
+                alert("첨부파일 추가 중 오류가 발생했습니다: " + error);
+                console.error("AJAX Error: ", status, error, xhr);
+            }
+        });
+    });
+
+
+    // 댓글 관련 UI 이벤트 핸들링 (기존 코드 유지)
+    // .... (이전 대화에서 제공했던 댓글 관련 JS 코드들이 여기에 이어집니다) ....
+    // 정확한 코드는 이전 답변을 참고해 주세요.
+    // showReplyList(), .register-reply, .cancel, .finish, .modify, .complete, .remove 이벤트 핸들러들
+    
+    // 댓글 관련 함수와 이벤트 핸들러는 그대로 유지됩니다.
+    // 이전 답변에서 제공된 kleague1_read.html의 모든 <script> 내용을 이어서 붙여넣으시면 됩니다.
+
+    // 페이지 로드 시 댓글 목록 처음 불러오기 (기존 코드 유지)
+    // showReplyList(); // 함수 정의가 script 하단에 있으므로 여기에 호출
+
+    // 아래 부분은 이전 답변의 kleague1_read.html 스크립트 내용을 그대로 붙여넣어야 합니다.
+    // showReplyList 함수 정의
+    function showReplyList() {
+        replyService.getList(bno, function(list){
+            let str = "";
+            const replyUL = $(".replies");
+
+            if(list == null || list.length == 0){
+                str = "<li><p>등록된 댓글이 없습니다.</p></li>";
+            }
+            else {
+                for(let i=0; i<list.length; i++){
+                    str += `<li>
+                            <p class="reply-content">${list[i].reply}</p>
+                            <strong>${list[i].replier} [${list[i].replyDate}]</strong>
+                            <div class="reply-actions">
+                                <a class="modify" data-rno="${list[i].rno}">수정</a>
+                                <a class="remove" data-rno="${list[i].rno}">삭제</a>
+                            </div>
+                        </li>`;
+                }
+            }
+            replyUL.html(str);
+        });
+    };
+
+    // 페이지 로드 시 댓글 목록 처음 불러오기
+    showReplyList();
+
+    $(".register-reply").on("click", function(e){
+        e.preventDefault();
+        $(".register-form").show();
+        $(this).hide();
+    });
+
+    $(".cancel").on("click", function(e){
+        e.preventDefault();
+        $(".register-form").hide();
+        $(".register-reply").show();
+        $("textarea[name='reply']").val("");
+        $("input[name='replier']").val("");
+    });
+
+    $(".finish").on("click", function(e){
+        e.preventDefault();
+        let replyContent = $("textarea[name='reply']").val();
+        let replierName = $("input[name='replier']").val();
+        
+        if(!replyContent || !replierName) {
+            alert("댓글 내용과 작성자를 모두 입력해주세요.");
+            return;
+        }
+        
+        replyService.add({
+            bno: bno,
+            reply: replyContent,
+            replier: replierName
+        }, function(result){
+            alert(result);
+            $("textarea[name='reply']").val("");
+            $("input[name='replier']").val("");
+            $(".register-form").hide();
+            $(".register-reply").show();
+            showReplyList();
+        });
+    });
+    
+    $(".replies").on("click", "a.modify", function(e){
+        e.preventDefault();
+        let rnoValue = $(this).data("rno");
+        let replyLi = $(this).closest("li");
+        let replyContentP = replyLi.find("p.reply-content");
+        let originalReplyText = replyContentP.text();
+
+        replyContentP.html("<textarea class='form-control input-modify-reply' rows='3'>" + originalReplyText + "</textarea>");
+        replyLi.find(".reply-actions").html(
+            `<a class='complete' data-rno='${rnoValue}'>수정완료</a>&nbsp;
+             <a class='cancel-modify' data-rno='${rnoValue}'>취소</a>`
+        );
+    });
+
+    $(".replies").on("click", "a.cancel-modify", function(e){
+        e.preventDefault();
+        let rnoValue = $(this).data("rno");
+        let replyLi = $(this).closest("li");
+        showReplyList();
+    });
+    
+    $(".replies").on("click", "a.complete", function(e){
+        e.preventDefault();
+        let rnoValue = $(this).data("rno");
+        let newReply = $(this).closest("li").find("textarea.input-modify-reply").val();
+        
+        if(newReply == ""){
+            alert("수정할 댓글 내용을 입력해주세요.");
+            return;
+        }
+        
+        replyService.modify({
+            rno: rnoValue,
+            reply: newReply
+        }, function(result){
+            alert(result);
+            showReplyList();
+        });
+    });
+
+    $(".replies").on("click", "a.remove", function(e){
+        e.preventDefault();
+        let rnoValue = $(this).data("rno");
+        
+        if(confirm("정말로 이 댓글을 삭제하시겠습니까?")) {
+            replyService.remove(rnoValue, function(result){
+                alert(result);
+                showReplyList();
+            });
+        }
+    });
+
+</script>
+</html>

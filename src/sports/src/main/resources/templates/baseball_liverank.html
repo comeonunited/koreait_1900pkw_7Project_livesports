@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"> <!-- Thymeleaf 사용 선언 -->
+<head>
+    <meta charset="UTF-8">
+    <title>야구 - 실시간 순위 정보 확인</title>
+    <link rel="icon" href="/LSK_favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="/css/watchingbaseball_liverank_style.css" />
+</head>
+<body>
+    <!-- 배경 이미지 컨테이너 -->
+    <div class="background-container">
+        <div class="bg-image bg1"></div>
+        <div class="bg-image bg2"></div>
+        <div class="bg-image bg3"></div>
+    </div>
+    
+    <h1>실시간 순위 정보 확인방법</h1>
+    
+    <div class="main-content-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>홈페이지 이름</th>
+                    <th>정보</th>
+                    <th>참고</th>
+                </tr>
+            </thead>
+            <tbody>
+			    <tr th:each="detail : ${ranksDetails}">
+			        <td>
+			            <a th:href="${detail.referenceUrl}" target="_blank" class="hompage-link">
+			                <!-- ⭐⭐ 이 이미지와 아래 span이 Flexbox로 수평 정렬됩니다 ⭐⭐ -->
+			                <img th:src="${detail.imageUrl}" alt="${detail.hompageName} 로고" class="hompage-logo" />
+			                <span th:text="${detail.hompageName}"></span> <!-- 텍스트를 span으로 감싸 명확히 분리 -->
+			            </a>
+			        </td>
+			        <td th:text="${detail.info}"></td>
+			        <td th:text="${detail.notes}" class="notes-cell"></td>
+			    </tr>
+			</tbody>
+        </table>
+
+        <a href="/baseball" class="back-link">← 야구 메인으로 돌아가기</a>
+    </div>
+</body>
+</html>

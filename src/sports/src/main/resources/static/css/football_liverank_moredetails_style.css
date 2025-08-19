@@ -1,0 +1,165 @@
+@charset "UTF-8";
+
+		/* 배경 이미지 설정 */
+        .background-container {
+		    position: fixed;
+		    top: 0;
+		    left: 0;
+		    width: 100%;
+		    height: 100%;
+		    display: flex;
+		    z-index: -1;
+		}
+		
+		.bg-image {
+		    flex: 1; /* 3등분으로 나누기 위해 flex: 1 유지 */
+		    background-size: cover;
+		    background-position: center;
+		    background-repeat: no-repeat;
+		    height: 100%;
+		}
+		
+		.bg1 { background-image: url('/images/klchampion.jpg'); }
+		.bg2 { background-image: url('/images/jlchampion.jpg'); }
+		.bg3 { background-image: url('/images/alainch.jpg'); } /* 세 번째 이미지 추가 */
+        
+        body {
+            margin: 0;
+            padding: 70px 20px 20px 20px;
+            font-family: Arial, sans-serif;
+            color: #333;
+            background: none;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        h1 {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            background-color: rgba(34, 139, 34, 0.7);
+            color: white;
+            padding: 15px 0;
+            margin: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        table {
+            width: 95%;
+            max-width: 1000px;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            vertical-align: middle;
+        }
+        
+        th {
+            background-color: rgba(34, 139, 34, 0.7);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .league-logo {
+            width: 30px;
+            height: 30px;
+            vertical-align: middle;
+            margin-right: 10px;
+            object-fit: contain;
+        }
+        
+        .channel-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #1E8449;
+            font-weight: bold;
+        }
+        
+        .channel-link:hover {
+            text-decoration: underline;
+            color: #145A32;
+        }
+        
+        .notes-cell {
+            white-space: normal;
+            max-width: 300px;
+            text-align: center;
+        }
+        
+        .back-link {
+            display: block;
+            width: 200px;
+            margin: 30px auto;
+            text-align: center;
+            padding: 10px 15px;
+            background-color: rgba(34, 139, 34, 0.7);
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .back-link:hover {
+            background-color: rgba(25, 111, 25, 0.9);
+        }
+        
+        /* 푸터 스타일 */
+		.source-footer {
+		    position: fixed;
+		    bottom: 0;
+		    left: 0;
+		    width: 100%;
+		    background-color: rgba(0, 0, 0, 0.7);
+		    color: white;
+		    padding: 2px 0;
+		    text-align: center;
+		    font-size: 0.5rem;
+		    line-height: 0.7;
+		    z-index: 900;
+		}
+		
+		.source-container {
+		    max-width: 900px;
+		    margin: 0 auto;
+		    padding: 0 5px;
+		}
+		
+		.source-link {
+		    color: #4FC3F7;
+		    text-decoration: none;
+		    font-weight: bold;
+		    transition: color 0.3s ease;
+		}
+		
+		.source-link:hover {
+		    color: #81D4FA;
+		    text-decoration: underline;
+		}
+		
+		.copyright {
+		    margin-top: 0.5px;
+		    font-size: 0.5rem;
+		    line-height: 0.7;
+		    color: #BBDEFB;
+		}
+		
+		/* 기존 back-link의 위치 조정 (푸터와 겹치지 않도록) */
+		.back-link {
+		    margin-bottom: 40px; /* 푸터 높이보다 더 크게 설정 */
+		}

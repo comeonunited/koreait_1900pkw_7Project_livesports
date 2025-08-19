@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>축구 - 유럽 리그 순위정보</title>
+    <link rel="icon" href="/LSK_favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="/css/football_liverank_europe_style.css" />
+</head>
+<body>
+    <!-- 💡 배경 이미지 컨테이너 추가 -->
+    <div class="background-container">
+        <div class="bg-image bg1"></div>
+        <div class="bg-image bg2"></div>
+        <div class="bg-image bg3"></div>
+    </div>
+    
+    <h1>유럽 축구 리그 순위 정보</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>리그 이름</th>
+                <th>정보</th>
+                <th>참고사항</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="league : ${europeLeagues}"> <!-- ⭐ 컨트롤러에서 넘겨주는 모델 이름 확인! ⭐ -->
+                <td>
+                    <a th:href="${league.referenceUrl}" target="_blank" class="league-link">
+                        <img th:if="${league.imageUrl != null && !league.imageUrl.isEmpty()}" 
+                             th:src="${league.imageUrl}" 
+                             th:alt="${league.leagueName} + ' 로고'" 
+                             class="league-logo" />
+                        <span th:text="${league.leagueName}"></span>
+                    </a>
+                </td>
+                <td th:text="${league.info}"></td>
+                <td th:text="${league.notes}" class="notes-cell"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="/football/footballliverank/international" class="back-link">← 해외축구 메인으로</a>
+
+    <!-- 푸터 (선택 사항) -->
+    <footer class="source-footer">
+        <div class="source-container">
+            <p>출처: <a href="https://www.sofascore.com" target="_blank" class="source-link">SofaScore</a></p>
+            <p class="copyright">모든 자료들은 SofaScore를 참고했습니다.</p>
+        </div>
+    </footer>
+</body>
+</html>

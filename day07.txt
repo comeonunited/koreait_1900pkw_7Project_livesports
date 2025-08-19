@@ -1,0 +1,29 @@
+Day7
+
+1. GitHub 기본 사용법
+(1) CLI 방식과 GUI 방식
+    - Linux, Unix : CLI 방식으로 접근
+    - Windows : GitHub Desktop 이용
+
+(2) CLI(Command Line Interface)
+    - 명령어 기반의 인터페이스, 터미널 통해 컴퓨터와 작용
+
+(3) GUI(Graphical User Interface)
+    - 입출력 등의 기능을 알기 쉬운 아이콘 등의 그래픽 적용
+
+2. 기본 용어
+(1) Repository(repo)
+    - 저장소, 프로젝트가 존재하는 공간
+
+(2) Branch
+    - Repository의 공간에서 독립적으로 작업하기 위한 공간
+
+(3) Commit
+    - 소스 코드의 업데이트를 확정, 확정하면 Repository에 저장
+
+(4) Push/Pull
+    - Push : Commit 완료된 내용을 원격 저장소에 반영
+    - Pull : 원격 저장소의 내용을 로컬에 끌어오는 것
+
+(5) 기본 동작
+    Git add -> Git commit -> Git push

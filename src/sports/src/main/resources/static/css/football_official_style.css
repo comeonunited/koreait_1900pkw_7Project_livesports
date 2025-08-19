@@ -1,0 +1,167 @@
+@charset "UTF-8";
+
+/* 배경 이미지 3분할 컨테이너 */
+.background-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    z-index: -1; /* 콘텐츠 뒤에 배치 */
+}
+        
+.bg-image {
+    flex: 1; /* 3등분 */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100%;
+}
+.bg1 {
+    background-image: url('/images/afcchampionsleague.jpg'); /* 첫 번째 이미지 경로 */
+}
+.bg2 {
+    background-image: url('/images/uefachampions.jpg'); /* 두 번째 이미지 경로 */
+}
+.bg3 {
+    background-image: url('/images/clubworldcup.jpg'); /* 세 번째 이미지 경로 */
+}
+
+        h1 {
+		    position: fixed; /* 상단에 고정 */
+		    top: 0; /* 화면 최상단에 배치 */
+		    left: 0; /* 좌측 끝에 배치 */
+		    width: 100%; /* 화면 너비 전체 사용 */
+		    text-align: center;
+		    color: white;
+		    background-color: rgba(10, 61, 98, 0.7); /* UEFA 챔피언스리그 파란색 계열 (70% 투명도) */
+		    padding: 15px 0; /* 상하 패딩만 유지 */
+		    margin: 0; /* 마진 제거 */
+		    z-index: 1000; /* 다른 요소들 위에 표시되도록 */
+		    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+		    backdrop-filter: blur(3px);
+		    max-width: none; /* 최대 너비 제한 해제 */
+		}
+		
+		/* body에 상단 여백 추가하여 고정된 h1 아래로 콘텐츠가 보이도록 조정 */
+		body {
+		    margin: 0;
+		    padding: 100px 20px 20px 20px; /* 상단 여백 추가 (h1 높이 + 여유 공간) */
+		    font-family: Arial, sans-serif;
+		    background: none;
+		    position: relative;
+		    min-height: 100vh;
+		    color: #333;
+		}
+		h2 {
+		    color: white;
+		    background-color: rgba(34, 139, 34, 0.7); /* 축구장 잔디색 (70% 투명도) */
+		    font-weight: 700;
+		    margin-bottom: 30px;
+		    padding: 12px 20px;
+		    border-radius: 6px;
+		    max-width: 900px;
+		    margin-left: auto;
+		    margin-right: auto;
+		    font-size: 1.8rem;
+		    text-align: center;
+		    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+		    backdrop-filter: blur(2px); /* 배경 살짝 흐리게 처리 */
+		}
+		
+        .content {
+            max-width: 900px;
+            margin: 0 auto 60px auto;
+        }
+        .link-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+        .link-item {
+		    background-color: white;
+		    border-radius: 8px;
+		    padding: 10px 15px;  /* 패딩 줄임 */
+		    display: inline-block;  /* 내용물 크기에 맞게 조정 */
+		    text-align: center;
+		    transition: transform 0.2s ease, box-shadow 0.2s ease;
+		    margin: 10px;
+		    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+		}
+        .link-item:hover {
+		    transform: translateY(-3px);
+		    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+		}
+        .link-item a {
+		    display: flex;  /* 로고와 텍스트를 플렉스 레이아웃으로 정렬 */
+		    align-items: center;  /* 세로 중앙 정렬 */
+		    font-weight: 600;
+		    font-size: 16px;  /* 글자 크기 조정 */
+		    color: #2e7d32;
+		    text-decoration: none;
+		}
+		
+		.link-item a img {
+		    width: 24px;  /* 로고 크기 조정 */
+		    height: 24px;  /* 높이도 지정하여 비율 유지 */
+		    margin-right: 10px;  /* 로고와 텍스트 사이 간격 */
+		    vertical-align: middle;
+		}
+        .link-item a:hover {
+            color: #66bb6a;
+            text-decoration: underline;
+        }
+        .link-item p {
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.4;
+            margin: 0;
+        }
+        @media (max-width: 600px) {
+            .link-item {
+                width: 100%;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            h2 {
+                font-size: 1.4rem;
+            }
+        }
+        
+        .back-link {
+		    display: block;
+		    width: 250px; /* 버튼의 너비 설정 (조절 가능) */
+		    margin: 30px auto 0 auto; /* 위쪽 여백은 그대로, 좌우 마진 auto로 중앙 정렬 */
+		
+		    padding: 15px 25px; /* 패딩 추가하여 버튼 모양 만듬 */
+		    
+		    background-color: rgba(0, 123, 255, 0.15); /* 기존 색상 #007bff를 투명하게 사용 */
+		    color: #007bff; /* 글자색은 기존대로 */
+		    
+		    text-decoration: none;
+		    font-weight: bold;
+		    font-size: 1.15rem; /* 글자 크기 조금 키움 */
+		    text-align: center; /* 텍스트 가운데 정렬 */
+		
+		    border: 2px solid #007bff; /* 경계선 추가 */
+		    border-radius: 8px; /* 모서리 둥글게 */
+		    box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* 그림자 효과 */
+		    
+		    /* 한 줄로 표시될 수 있도록 (텍스트가 너무 길 때 대비) */
+		    white-space: nowrap; 
+		    overflow: hidden;    
+		    text-overflow: ellipsis; 
+		
+		    transition: all 0.3s ease; /* 모든 속성 변경에 0.3초간 부드럽게 */
+		}
+		.back-link:hover {
+		    background-color: #007bff; /* 호버 시 배경색 채움 */
+		    color: white; /* 호버 시 글자색 흰색으로 변경 */
+		    text-decoration: none; /* 호버 시 밑줄 제거 */
+		    box-shadow: 0 6px 12px rgba(0,0,0,0.2); /* 호버 시 그림자 더 진하게 */
+		    transform: translateY(-2px); /* 살짝 위로 올라가는 효과 */
+		}

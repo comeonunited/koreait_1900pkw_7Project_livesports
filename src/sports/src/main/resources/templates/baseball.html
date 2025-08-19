@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>야구</title>
+
+<!-- 파비콘 링크 추가 -->
+<link rel="icon" href="/LSK_favicon.ico" type="image/x-icon" />
+
+<style>
+    h1 {
+	    position: fixed; /* 상단에 고정 */
+	    top: 0; /* 화면 최상단에 배치 */
+	    left: 0; /* 좌측 끝에 배치 */
+	    width: 100%; /* 화면 너비 전체 사용 */
+	    text-align: center;
+	    background-color: rgba(34, 139, 34, 0.7); /* ForestGreen에 투명도 70% 적용 */
+	    color: white;
+	    padding: 15px 0; /* 상하 패딩만 유지 */
+	    margin: 0; /* 마진 제거 */
+	    z-index: 1000; /* 다른 요소들 위에 표시되도록 */
+	    box-shadow: 0 2px 8px rgba(0,0,0,0.2); /* 그림자 효과 추가 */
+	}
+	
+	/* body: h1 공간 확보 + 전체 콘텐츠 중앙 정렬 */
+	body {
+	    padding-top: 70px; /* h1의 높이만큼 상단 여백 추가 */
+	    font-family: Arial, sans-serif;
+	    margin: 0;
+	    background-image: url('/images/dodgerstadium-a303fd.jpg');
+	    background-size: cover;
+	    background-position: center;
+	    background-repeat: no-repeat;
+	    background-attachment: fixed;
+	    
+	    /* ⭐ 전체 콘텐츠(button-box, back-btn 등)를 수직/수평 중앙에 배치하기 위한 flex 설정 ⭐ */
+	    display: flex;
+	    flex-direction: column; /* 자식 요소들을 세로로 나열 */
+	    justify-content: center; /* 수직 중앙 정렬 (남는 공간을 자식 주위로 분배) */
+	    align-items: center; /* 수평 중앙 정렬 */
+	    min-height: 100vh; /* 뷰포트 높이 전체 사용 */
+	}
+	
+	/* 버튼 박스 스타일: 페이지 중앙보다 살짝 위에 위치 */
+	.button-box {
+	    width: 100%;
+	    max-width: 800px;
+	    padding: 0;
+	    background-color: transparent;
+	    text-align: center;
+	    
+	    /* 버튼들을 원형으로 배치하기 위한 flex 설정 유지 */
+	    display: flex;
+	    justify-content: center;
+	    align-items: center;
+	    flex-wrap: wrap;
+	    
+	    /* ⭐ 버튼 박스를 페이지 중앙에서 위로 살짝 이동 ⭐ */
+	    margin-top: -80px; /* 필요에 따라 이 값을 조정하여 더 위/아래로 이동 */
+	    margin-bottom: 0; /* 이 요소 자체의 아래 마진은 0으로 */
+	}
+	
+	/* 버튼 행 스타일 - 동그라미 배치를 위해 조정 */
+	.button-row {
+	    width: 100%;
+	    display: flex;
+	    justify-content: center;
+	    gap: 30px;
+	    margin-bottom: 30px;
+	}
+
+    /* 버튼 스타일 - 투명도 적용 */
+    .btn {
+	    width: 150px;
+	    height: 150px;
+	    font-size: 20px;
+	    font-weight: 600;
+	    color: white;
+	    background-color: rgba(30, 136, 229, 0.7);
+	    border: none;
+	    border-radius: 50%; /* 동그라미 형태로 변경 */
+	    cursor: pointer;
+	    text-decoration: none;
+	    transition: all 0.3s ease;
+	    
+	    /* 텍스트 중앙 정렬을 위한 flex 설정 */
+	    display: flex;
+	    justify-content: center;
+	    align-items: center;
+	    text-align: center;
+	}
+	
+	.btn:hover {
+	    background-color: rgba(21, 101, 192, 0.9);
+	    transform: scale(1.1); /* 마우스 오버 시 살짝 확대 효과 */
+	    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5); /* 빛나는 효과 */
+	}
+
+    /* 각 버튼별 색상 다르게 - 투명도 적용 */
+    .btn.baseballliverank {
+        background-color: rgba(67, 160, 71, 0.6);
+    }
+
+    .btn.baseballliverank:hover {
+        background-color: rgba(46, 125, 50, 0.8);
+    }
+
+    .btn.livestreaming {
+        background-color: rgba(229, 57, 53, 0.6);
+    }
+
+    .btn.livestreaming:hover {
+        background-color: rgba(183, 28, 28, 0.8);
+    }
+
+    .btn.baseballofficial {
+        background-color: rgba(156, 39, 176, 0.6);
+    }
+
+    .btn.baseballofficial:hover {
+        background-color: rgba(123, 31, 162, 0.8);
+    }
+    
+    /* ⭐ 뒤로가기 버튼 스타일 ⭐ */
+	.back-btn {
+	    display: block;
+	    width: 200px;
+	    padding: 15px 20px;
+	    
+	    /* ⭐ 페이지 중앙 아래쪽 고정 ⭐ */
+	    position: fixed; /* 뷰포트에 고정 */
+	    bottom: 30px; /* 하단에서 30px 위로 */
+	    left: 50%; /* 가로 50% 지점 */
+	    transform: translateX(-50%); /* 자신의 너비의 절반만큼 왼쪽으로 이동하여 중앙 배치 */
+	    z-index: 999; /* 다른 콘텐츠 위, h1 아래에 보이도록 */
+	
+	    background-color: rgba(66, 66, 66, 0.7);
+	    color: white;
+	    border: none;
+	    border-radius: 8px;
+	    text-align: center;
+	    text-decoration: none;
+	    font-weight: 600;
+	    font-size: 18px;
+	    cursor: pointer;
+	    transition: all 0.3s ease;
+	}
+	
+	.back-btn:hover {
+	    background-color: rgba(66, 66, 66, 0.9);
+	    transform: translateX(-50%) translateY(-3px); /* 중앙 정렬 유지하며 위로 살짝 */
+	    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+	}
+</style>
+</head>
+<body>
+    <h1>야구</h1>
+
+    <div class="button-box">
+        <div class="button-row">
+            <a href="/baseball/baseballboard" class="btn">게시판</a>
+            <a href="/baseball/baseballliverank" class="btn baseballliverank">실시간 순위보기</a>
+        </div>
+        <div class="button-row">
+            <a href="/baseball/live" class="btn livestreaming">라이브 정보</a>
+            <a href="/baseball/baseballofficial" class="btn baseballofficial">공식홈페이지</a>
+        </div>
+    </div>
+    
+    <a href="/" class="back-btn">첫 페이지로 이동</a>
+</body>
+</html>

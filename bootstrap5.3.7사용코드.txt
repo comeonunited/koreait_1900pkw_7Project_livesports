@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>축구</title>
+
+<!-- Bootstrap 5.3.7 CSS CDN -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+<style>
+  body {
+    background-image: url('/images/55060e80-dd70-11ee-a6b3-b91a4b7f5364.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+  }
+  h1 {
+    background-color: ForestGreen;
+    color: white;
+    padding: 20px 0;
+    margin-bottom: 40px;
+    text-align: center;
+  }
+  .btn-card {
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 15px;
+    padding: 30px;
+    max-width: 600px;
+    margin: 0 auto 60px auto;
+    box-shadow: none;
+  }
+  .btn-custom {
+    width: 160px;
+    height: 60px;
+    font-weight: 600;
+  }
+  .btn-primary-custom {
+    background-color: rgba(30, 136, 229, 0.4);
+    border: none;
+  }
+  .btn-primary-custom:hover {
+    background-color: rgba(21, 101, 192, 0.6);
+  }
+  .btn-success-custom {
+    background-color: rgba(67, 160, 71, 0.4);
+    border: none;
+  }
+  .btn-success-custom:hover {
+    background-color: rgba(46, 125, 50, 0.6);
+  }
+  .btn-danger-custom {
+    background-color: rgba(229, 57, 53, 0.4);
+    border: none;
+  }
+  .btn-danger-custom:hover {
+    background-color: rgba(183, 28, 28, 0.6);
+  }
+</style>
+</head>
+<body>
+  <h1>축구</h1>
+
+  <div class="btn-card shadow">
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+      <a href="/football/board" class="btn btn-primary btn-custom btn-primary-custom">게시판</a>
+      <a href="/football/liverank" class="btn btn-success btn-custom btn-success-custom">실시간 순위</a>
+      <a href="/football/live" class="btn btn-danger btn-custom btn-danger-custom">라이브 정보</a>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3.7 JS Bundle CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

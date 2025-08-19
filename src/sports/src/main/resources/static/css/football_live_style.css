@@ -1,0 +1,135 @@
+@charset "UTF-8";
+
+/* 배경 이미지 좌우 반반 배치 */
+		.background-container {
+		    position: fixed;
+		    top: 0;
+		    left: 0;
+		    width: 100%;
+		    height: 100%;
+		    display: flex;
+		    z-index: -1; /* 콘텐츠 뒤에 배치 */
+		}
+		.left-bg, .right-bg {
+		    width: 50%;
+		    height: 100%;
+		    background-size: cover;
+		    background-position: center;
+		    background-repeat: no-repeat;
+		}
+		.left-bg {
+		    background-image: url('/images/20230401_140909.jpg'); /* 첫 번째 이미지 */
+		}
+		.right-bg {
+		    background-image: url('/images/emirates.jpg'); /* 두 번째 이미지 */
+		}
+		
+		body {
+		    margin: 0;
+		    padding: 70px 20px 20px 20px; /* 상단 여백 추가 (h1 높이 + 여유 공간) */
+		    font-family: Arial, sans-serif;
+		    color: #333;
+		    background: none;
+		    position: relative;
+		    min-height: 100vh;
+		    
+		    /* 테이블을 중앙에 배치하기 위한 flex 설정 */
+		    display: flex;
+		    flex-direction: column;
+		    justify-content: center; /* 세로 중앙 정렬 */
+		    align-items: center; /* 가로 중앙 정렬 */
+		}
+		
+		h1 {
+		    position: fixed; /* 상단에 고정 */
+		    top: 0; /* 화면 최상단에 배치 */
+		    left: 0; /* 좌측 끝에 배치 */
+		    width: 100%; /* 화면 너비 전체 사용 */
+		    text-align: center;
+		    color: white;
+		    background-color: rgba(34, 139, 34, 0.8);
+		    padding: 15px 0; /* 좌우 패딩 제거 */
+		    margin: 0; /* 마진 제거 */
+		    z-index: 1000; /* 다른 요소들 위에 표시되도록 */
+		    box-shadow: 0 2px 8px rgba(0,0,0,0.2); /* 그림자 효과 추가 */
+		}
+		
+		table {
+		    width: 95%;
+		    max-width: 1000px;
+		    margin: 0 auto; /* 마진 조정 */
+		    border-collapse: collapse;
+		    background-color: rgba(255, 255, 255, 0.6);
+		    border-radius: 8px;
+		    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+		    overflow: hidden;
+		    backdrop-filter: blur(3px);
+		}
+		th, td {
+		    padding: 15px 20px;
+		    border-bottom: 1px solid #ddd;
+		    text-align: center;
+		    vertical-align: middle;
+		}
+		th {
+		    background-color: rgba(34, 139, 34, 0.7); /* 테이블 헤더 투명도 높임 (0.85 → 0.7) */
+		    color: white;
+		    font-weight: 600;
+		}
+		/* 테이블 행 줄무늬 효과 추가 - 축구장 잔디 패턴과 유사하게 */
+		tr:nth-child(odd) {
+		    background-color: rgba(240, 255, 240, 0.5); /* 투명도 높임 (0.7 → 0.5) */
+		}
+		
+		tr:nth-child(even) {
+		    background-color: rgba(220, 255, 220, 0.4); /* 투명도 높임 (0.7 → 0.4) */
+		}
+		tr:last-child td {
+		    border-bottom: none;
+		}
+		td.notes-cell {
+		    white-space: nowrap;
+		    overflow: hidden;
+		    text-overflow: ellipsis;
+		    max-width: 200px;
+		}
+		a.channel-link {
+		    color: #1E8449; /* 잔디색과 어울리는 링크 색상 */
+		    text-decoration: none;
+		    font-weight: bold;
+		    display: inline-block;
+		    width: 100%;
+		}
+		a.channel-link:hover {
+		    text-decoration: underline;
+		    color: #145A32; /* 호버 시 더 진한 녹색 */
+		}
+		
+		.back-link {
+		    /* 기존 스타일 유지 */
+		    display: block;
+		    width: 200px;
+		    /* margin: 0 auto; // fixed position 사용 시 이 속성은 중앙 정렬에 사용되지 않으므로 제거하거나 주석 처리 */
+		    text-align: center;
+		    padding: 10px 15px;
+		    background-color: rgba(34, 139, 34, 0.8); /* 축구장 잔디색과 동일하게 */
+		    color: white;
+		    border-radius: 5px;
+		    text-decoration: none;
+		    font-weight: bold;
+		    
+		    /* ⭐ 새로 추가/수정될 부분 ⭐ */
+		    position: fixed; /* 화면에 고정 */
+		    bottom: 50px;    /* 하단에서 50px 위로 배치 (이 값으로 '살짝 위' 정도 조절) */
+		    left: 50%;       /* 왼쪽에서 50% 지점 */
+		    transform: translateX(-50%); /* 자신의 너비의 절반만큼 왼쪽으로 이동하여 정확히 수평 중앙 정렬 */
+		    z-index: 999;    /* 다른 콘텐츠 위에 보이도록 (h1은 1000이므로 그 아래) */
+		    
+		    /* transition은 기존에 잘 되어 있으니 유지 */
+		    transition: all 0.3s ease; 
+		}
+		.back-link:hover {
+		    background-color: rgba(25, 111, 25, 0.9);
+		    /* 호버 시 transform: translateY(-3px) 효과를 유지하되, translateX(-50%)와 함께 적용 */
+		    transform: translateX(-50%) translateY(-3px); /* 중앙 정렬 유지하며 위로 살짝 올라가는 효과 */
+		}

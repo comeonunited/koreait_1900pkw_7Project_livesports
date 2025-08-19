@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <title>국내축구 - 게시판 선택</title>
+    <link rel="icon" href="/LSK_favicon.ico" type="image/x-icon" />
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 40px;
+            background-image: url('/images/fcseoul.png'); /* 배경 이미지 경로 */
+            background-size: cover; /* 화면에 맞게 이미지 크기 조절 */
+            background-position: center; /* 이미지 중앙 정렬 */
+            background-repeat: no-repeat; /* 이미지 반복 없음 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .button-container {
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.8); /* 반투명 배경 */
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .btn {
+            display: inline-block;
+            width: 150px;
+            height: 50px;
+            margin: 10px 20px;
+            background-color: #228B22; /* 짙은 녹색 */
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            line-height: 50px;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .btn:hover {
+            background-color: #1e6b1e;
+        }
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: #4a4a4a;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+        .back-btn:hover {
+            background-color: #333333;
+        }
+    </style>
+</head>
+<body>
+    <!-- 뒤로 가기 버튼 추가 -->
+    <a href="/football/footballboard" class="back-btn">← 뒤로 가기</a>
+    
+    <div class="button-container">
+        <a href="/football/footballboard/domestic/k1_list" class="btn">한국</a>
+        <a href="/football/footballboard/domestic/asia" class="btn">아시아</a>
+    </div>
+</body>
+</html>
